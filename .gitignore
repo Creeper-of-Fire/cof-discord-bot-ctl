@@ -1,0 +1,11 @@
+# 测试用临时文件（手动跑测试时留下，不入仓）
+_test_*.py
+__pycache__/
+*.pyc
+
+# IDE 配置目录（PyCharm / IntelliJ 等）
+.idea/
+
+# 本地开发用的临时 zip / 日志
+*.zip
+*.log
