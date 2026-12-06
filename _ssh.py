@@ -27,7 +27,7 @@ def die(text: str, code: int = 1) -> None:
 def load_env(path: Path) -> dict[str, str]:
     """加载 KEY=VALUE 格式的 env 文件。
 
-    跟原 _shared/scripts/deploy.py 的实现一致——解析 deploy.env 用，不依赖 dotenv。
+    跟原共享仓库 scripts/deploy.py 的实现一致——解析 deploy.env 用，不依赖 dotenv。
     """
     if not path.exists():
         die(f"无法读取 '{path}' 文件。请确保它存在且格式正确。")

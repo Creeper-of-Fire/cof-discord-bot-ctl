@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """deploy 子命令实现（被 discordctl.py 调用）。
 
-行为对齐原 _shared/scripts/deploy.py：
+行为对齐原共享仓库 scripts/deploy.py：
 - 5 个 deploy.env 字段直接读
 - 7z 打 zip（保留 UTF-8 文件名）
 - SCP 传到远程 ~/，远程 bash 解压 → build → remote_deploy → up -d → prune → cleanup
@@ -30,9 +30,9 @@ from pathlib import Path
 from rich.console import Console
 
 
-# 默认排除模式（跟原 _shared/scripts/deploy.py 完全一致——三个 bot 通用）。
+# 默认排除模式（跟原共享仓库 scripts/deploy.py 完全一致——各 bot 通用）。
 #
-# - `data/`: 运行时数据目录（db / json / toml）。三个 bot 的容器都用 docker
+# - `data/`: 运行时数据目录（db / json / toml）。各 bot 的容器都用 docker
 #   命名卷映射到 `/app/data`，不依赖宿主机 `~/.../data/`——deploy 不应
 #   覆盖它（早期部署可能由不同用户创建，权限不一致会导致解压失败）。
 #   bot 端用 `/下载` `/上传` 等指令改的是命名卷里的副本。
